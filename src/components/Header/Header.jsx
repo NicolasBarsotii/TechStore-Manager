@@ -1,0 +1,3 @@
+import {Menu,UserRound} from 'lucide-react';
+import './Header.css';
+export default function Header({onMenu,open,menuRef}){return <header className="header"><button ref={menuRef} type="button" className="menu-button" onClick={onMenu} aria-label="Abrir menu" aria-controls="sidebar" aria-expanded={open}><Menu aria-hidden="true"/></button><span className="header-context">Gestão comercial <span className="header-separator">/</span> TechStore</span><div className="profile"><span className="profile-avatar"><UserRound size={18} aria-hidden="true"/></span><span className="profile-label">Administrador<small>Loja demonstrativa</small></span></div></header>}

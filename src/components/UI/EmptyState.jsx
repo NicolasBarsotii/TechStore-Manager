@@ -1,0 +1,1 @@
+export default function EmptyState({icon:Icon,title,description}){return <div className="product-empty">{Icon&&<Icon size={32} aria-hidden="true"/>}<strong>{title}</strong>{description&&<p className="muted">{description}</p>}</div>;}

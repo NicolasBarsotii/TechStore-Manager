@@ -1,0 +1,14 @@
+import {useState,useEffect,useRef} from 'react';
+import {Outlet,Link,useLocation} from 'react-router-dom';
+import Sidebar from '../components/Sidebar/Sidebar';
+import Header from '../components/Header/Header';
+import {useStore} from '../hooks/useStore';
+import './MainLayout.css';
+export default function MainLayout(){
+ const [open,setOpen]=useState(false);const trigger=useRef(null),main=useRef(null),sidebar=useRef(null),restoreFocus=useRef(false);const location=useLocation();const {error,stale}=useStore();
+ function close(){restoreFocus.current=true;setOpen(false);}
+ useEffect(()=>{if(!open&&restoreFocus.current){restoreFocus.current=false;trigger.current?.focus();}},[open]);
+ useEffect(()=>{setOpen(false);document.title=`${({'/':'Dashboard','/produtos':'Produtos','/estoque':'Estoque','/vendas':'Vendas','/relatorios':'Relatórios','/configuracoes':'Configurações'})[location.pathname]??'Página não encontrada'} | TechStore Manager`;main.current?.focus({preventScroll:true});},[location.pathname]);
+ useEffect(()=>{if(!open)return;const media=window.matchMedia('(max-width: 760px)');if(!media.matches){setOpen(false);return;}const change=e=>{if(!e.matches)setOpen(false);};media.addEventListener('change',change);const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';sidebar.current?.querySelector('button,a')?.focus();const key=e=>{if(e.key==='Escape'){e.preventDefault();close();}if(e.key==='Tab'){const items=[...sidebar.current.querySelectorAll('a[href],button:not([disabled])')];const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};document.addEventListener('keydown',key);return()=>{document.body.style.overflow=oldOverflow;document.removeEventListener('keydown',key);media.removeEventListener('change',change);};},[open]);
+ return <div className="layout"><Sidebar sidebarRef={sidebar} open={open} onClose={close} onNavigate={()=>{restoreFocus.current=false;setOpen(false);}}/>{open&&<div className="overlay" aria-hidden="true" onClick={close}/>}<div className="workspace" inert={open||undefined}><a className="skip-link" href="#main-content">Ir para o conteúdo</a><Header open={open} menuRef={trigger} onMenu={()=>setOpen(v=>!v)}/><main id="main-content" tabIndex={-1} ref={main}>{stale&&<div className="storage-banner" role="alert">Dados alterados em outra aba. Para evitar perda de informações, novas gravações estão bloqueadas. <button className="secondary-button" onClick={()=>window.location.reload()}>Recarregar página</button></div>}{error&&location.pathname!=='/configuracoes'?<section className="panel"><h1>Dados locais indisponíveis</h1><p role="alert">{error}</p><Link className="primary-button" to="/configuracoes">Abrir restauração de backup</Link></section>:<Outlet/>}</main></div></div>;
+}

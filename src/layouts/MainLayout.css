@@ -1,0 +1,2 @@
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.workspace{min-width:0}main{padding:28px}.overlay{display:none}@media(max-width:760px){.layout{display:block}main{padding:16px}.overlay{display:block;position:fixed;inset:0;background:#0006;border:0;z-index:19}}
+main{max-width:1720px;margin:0 auto;padding:30px;min-width:0}.layout{grid-template-columns:248px minmax(0,1fr)}@media(max-width:760px){main{padding:18px 14px 30px}.overlay{cursor:pointer}}@media(max-width:380px){main{padding:14px 10px 24px}}

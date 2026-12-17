@@ -1,0 +1,22 @@
+.inventory-page {display:grid;gap:20px;min-width:0}
+.inventory-actions {display:flex;gap:10px;flex-wrap:wrap}
+.inventory-page .primary-button:disabled,.inventory-page .secondary-button:disabled,.inventory-form .primary-button:disabled {opacity:.5;cursor:not-allowed}
+.inventory-page .inventory-stats {margin:0}
+.inventory-history-heading {display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.inventory-history-heading h2 {margin-bottom:6px}
+.inventory-filters {display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.inventory-filters label {display:grid;gap:7px;min-width:0;font-size:13px;font-weight:600}
+.inventory-filters select,.inventory-filters input,.inventory-form textarea {font:inherit;min-width:0;width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:white;color:#1e293b}
+.inventory-form textarea {resize:vertical;font-weight:400}
+.inventory-preview {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
+.inventory-preview div {display:grid;gap:6px}
+.inventory-preview span,.inventory-code,.inventory-note small {font-size:12px;color:#64748b}
+.inventory-negative,.inventory-out {color:#b91c1c}
+.inventory-in {color:#166534}
+.movement-badge {display:inline-block;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:600}
+.movement-badge.in {background:#dcfce7;color:#166534}
+.movement-badge.out {background:#fee2e2;color:#991b1b}
+.inventory-code,.inventory-note small {display:block;margin-top:4px}
+.inventory-note {white-space:normal;min-width:150px;max-width:260px;overflow-wrap:anywhere}
+@media(max-width:1050px){.inventory-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.inventory-page .products-heading{flex-wrap:wrap}}
+@media(max-width:600px){.inventory-filters{grid-template-columns:1fr}.inventory-page .panel{padding:12px}.inventory-actions{width:100%}.inventory-actions button{flex:1}.inventory-history-heading{gap:12px}.inventory-preview{grid-template-columns:1fr}}
